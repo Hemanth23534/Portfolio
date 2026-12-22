@@ -17,7 +17,7 @@ import { DigitalIdCard } from '../components/DigitalIdCard';
 import { PROFILE } from '../data/portfolioData';
 
 const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
-const WEB3FORMS_ACCESS_KEY = (import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || '').trim();
+const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY?.trim();
 
 const TOPICS = [
   'Job / Internship',
@@ -57,7 +57,7 @@ export function Contact() {
   const [submitError, setSubmitError] = useState('');
   const [copiedEmail, setCopiedEmail] = useState(false);
 
-  const missingKey = !WEB3FORMS_ACCESS_KEY;
+  const missingKey = !accessKey;
 
   const handleChange = (e) => {
     const { name, type, checked, value } = e.target;
@@ -91,10 +91,9 @@ export function Contact() {
     }
 
     if (missingKey) {
-      setStatus('error');
-      setSubmitError(
-        'Direct form delivery is temporarily unconfigured in this environment. Please email me directly below.'
-      );
+      // Keep only the single top fallback notice visible — do not duplicate below the message box
+      setStatus('idle');
+      setSubmitError('');
       return;
     }
 
@@ -109,7 +108,7 @@ export function Contact() {
           Accept: 'application/json',
         },
         body: JSON.stringify({
-          access_key: WEB3FORMS_ACCESS_KEY,
+          access_key: accessKey,
           name: form.name.trim(),
           email: form.email.trim(),
           subject: `Portfolio Inquiry from ${form.name.trim()} — ${form.topic}`,
@@ -356,7 +355,7 @@ export function Contact() {
                   )}
                 </div>
 
-                {status === 'error' && submitError && (
+                {!missingKey && status === 'error' && submitError && (
                   <div role="alert" className="contact-error-banner rounded-xl p-4 text-xs">
                     <div className="flex items-start gap-2.5">
                       <AlertTriangle className="contact-field-error mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />

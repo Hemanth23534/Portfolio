@@ -18,7 +18,7 @@ export const THEMES = {
       actionAccent: '#FF6B00',
       displayGradientStart: '#FFFFFF',
       displayGradientEnd: '#C4B5FD',
-      textOnAccent: '#000000',
+      textOnAccent: '#FFFFFF',
     },
   },
   'tech-dark': {
@@ -78,7 +78,7 @@ export const THEMES = {
       accentPrimary: '#881337',
       accentSecondary: '#BFA181',
       actionAccent: '#881337',
-      textOnAccent: '#FCFBF9',
+      textOnAccent: '#FFFFFF',
     },
   },
 };
@@ -101,11 +101,11 @@ export function ThemeProvider({ children }) {
         id,
         label: details.label,
         shortLabel: {
-          'cosmic-glass': 'Cosmic Glass',
-          'tech-dark': 'Tech / Dark',
-          'editorial-minimal': 'Editorial',
+          'cosmic-glass': 'Cosmic',
+          'tech-dark': 'Dark Tech',
+          'editorial-minimal': 'Minimal',
           'creative-expressive': 'Creative',
-          'warm-editorial': 'Warm Editorial',
+          'warm-editorial': 'Warm',
         }[id],
       })),
       tokens: THEMES[theme].tokens,

@@ -116,23 +116,30 @@ export function DigitalIdCard() {
 
           {/* Headshot + Identity */}
           <div className="mt-6 flex items-center gap-4">
-            <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl border border-[#00F0FF]/45 bg-[#07090F] shadow-[0_0_28px_rgba(0,240,255,0.24)] sm:h-24 sm:w-24">
-              {!imgFailed ? (
-                <img
-                  src={PROFILE.headshotPath}
-                  alt="Addagada Hemanth headshot"
-                  onError={() => setImgFailed(true)}
-                  className="h-full w-full object-cover object-top"
-                  draggable={false}
-                />
-              ) : (
-                <div className="flex h-full w-full items-center justify-center font-heading text-2xl font-bold text-white">
-                  {PROFILE.shortName}
-                </div>
-              )}
+            <div className="relative isolate h-20 w-20 shrink-0 rounded-2xl p-[2px] sm:h-24 sm:w-24">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 rounded-2xl border opacity-75"
+                style={{ borderColor: 'var(--accent-primary)' }}
+              />
+              <div className="relative z-10 h-full w-full overflow-hidden rounded-[14px] border border-white/15 bg-[#07090F]">
+                {!imgFailed ? (
+                  <img
+                    src={PROFILE.headshotPath}
+                    alt="Addagada Hemanth headshot"
+                    onError={() => setImgFailed(true)}
+                    className="h-full w-full object-cover object-top"
+                    draggable={false}
+                  />
+                ) : (
+                  <div className="flex h-full w-full items-center justify-center font-heading text-2xl font-bold text-white">
+                    {PROFILE.shortName}
+                  </div>
+                )}
+              </div>
             </div>
 
-            <div className="min-w-0">
+            <div className="relative z-10 min-w-0 flex-1">
               <h2 className="font-heading text-2xl font-semibold leading-tight text-white">
                 {PROFILE.name}
               </h2>

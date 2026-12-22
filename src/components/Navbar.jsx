@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Download, Menu, Waves, X } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, Download, Menu, Waves, X } from 'lucide-react';
 import { NAV_ITEMS, PROFILE } from '../data/portfolioData';
 import { hydrophoneAudio, useHydrophone } from '../utils/hydrophoneAudio';
 import { MobileDrawer } from './MobileDrawer';
@@ -90,7 +90,7 @@ export function Navbar() {
                   <li key={item.path} className="relative shrink-0">
                     <NavLink
                       to={item.path}
-                      className={`relative block isolate whitespace-nowrap rounded-xl px-2.5 py-2 text-sm font-medium transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00F0FF]/60 ${
+                      className={`relative block isolate whitespace-nowrap rounded-xl px-2 py-2 text-[13px] font-medium transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00F0FF]/60 xl:px-2.5 xl:text-sm ${
                         isActive
                           ? 'theme-text-primary'
                           : 'theme-text-muted hover:text-white'
@@ -120,24 +120,28 @@ export function Navbar() {
             </ul>
 
             {/* Hydrophone Sound Toggle, Projects CTA & Mobile Toggle */}
-            <div className="flex shrink-0 items-center gap-2">
-              <label className="theme-selector inline-flex h-9 shrink-0 flex-nowrap items-center gap-1.5 whitespace-nowrap rounded-xl border px-2.5 font-mono text-[9px] font-semibold tracking-wide transition-colors focus-within:ring-2 sm:px-3">
+            <div className="flex shrink-0 items-center gap-1.5 xl:gap-2">
+              <div className="theme-selector relative inline-flex h-9 shrink-0 flex-nowrap items-center gap-1 whitespace-nowrap rounded-xl border px-2.5 font-mono text-[10px] font-semibold tracking-wide transition-colors focus-within:ring-2">
                 <span className="sr-only">Color theme</span>
-                <span aria-hidden="true" className="shrink-0">THEME:</span>
+                <span aria-hidden="true" className="shrink-0 opacity-75">THEME:</span>
+                <span aria-hidden="true" className="shrink-0 whitespace-nowrap">
+                  {themeOptions.find((option) => option.id === theme)?.shortLabel ?? 'Cosmic'}
+                </span>
+                <ChevronDown aria-hidden="true" className="h-3 w-3 shrink-0 opacity-75" />
                 <select
                   value={theme}
                   onChange={(event) => setTheme(event.target.value)}
                   aria-label="Choose color theme"
                   title="Choose color theme"
-                  className="max-w-[108px] shrink-0 cursor-pointer appearance-none bg-transparent py-0.5 font-mono text-[10px] font-semibold leading-normal tracking-wide outline-none"
+                  className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
                 >
                   {themeOptions.map((option) => (
-                    <option key={option.id} value={option.id} label={option.label}>
-                      {option.shortLabel}
+                    <option key={option.id} value={option.id}>
+                      {option.label}
                     </option>
                   ))}
                 </select>
-              </label>
+              </div>
 
               <button
                 type="button"
@@ -145,7 +149,7 @@ export function Navbar() {
                 aria-pressed={hydrophoneOn}
                 aria-label={hydrophoneOn ? 'Mute Hydrophone ambience' : 'Enable Hydrophone ambience'}
                 title="Toggle generative Web Audio Hydrophone"
-                className={`inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border px-3 font-mono text-[11px] font-medium transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)]/70 ${
+                className={`inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border px-2.5 font-mono text-[11px] font-medium transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)]/70 ${
                   hydrophoneOn
                     ? 'border-[var(--accent-primary)] bg-[var(--accent-primary)]/18 text-white shadow-[0_0_20px_color-mix(in_srgb,var(--accent-primary)_32%,transparent)]'
                     : 'border-white/12 bg-white/[0.05] text-slate-300 hover:border-[var(--accent-primary)]/60 hover:text-white'
@@ -153,7 +157,7 @@ export function Navbar() {
               >
                 <Waves className={`h-3.5 w-3.5 shrink-0 ${hydrophoneOn ? 'animate-pulse theme-accent-primary' : ''}`} />
                 <span className="hidden xl:inline">
-                  {hydrophoneOn ? 'Hydrophone On' : 'Hydrophone'}
+                  {hydrophoneOn ? 'Audio On' : 'Hydrophone'}
                 </span>
               </button>
 
@@ -169,7 +173,7 @@ export function Navbar() {
 
               <Link
                 to="/projects"
-                className="cosmic-navbar-cta hidden shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-4 py-2 text-xs font-semibold tracking-wide sm:inline-flex focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--action-accent)]/70"
+                className="cosmic-navbar-cta hidden shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-semibold tracking-wide sm:inline-flex focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--action-accent)]/70"
               >
                 <ScrambleText>View Projects</ScrambleText>
                 <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
