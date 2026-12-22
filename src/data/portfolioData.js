@@ -1,3 +1,5 @@
+import { assetUrl } from '../utils/assetUrl';
+
 /**
  * Centralized portfolio content for Addagada Hemanth.
  * NOTE: Starter showcase entries are structured as ready-to-customize placeholders.
@@ -19,10 +21,10 @@ export const PROFILE = {
   availability: 'Open to Software Engineer & SAP/Cloud Roles',
   email: 'hemanthbhasker28@gmail.com',
   phone: '+91 7842854984',
-  avatarPath: '/assets/avatar-3d.png',
-  portraitPath: '/assets/portrait-cutout.png',
-  headshotPath: '/assets/headshot.png',
-  resumePath: '/assets/Addagada_Hemanth_Resume.pdf',
+  avatarPath: assetUrl('assets/avatar-3d.png'),
+  portraitPath: assetUrl('assets/portrait-cutout.png'),
+  headshotPath: assetUrl('assets/headshot.png'),
+  resumePath: assetUrl('assets/Addagada_Hemanth_Resume.pdf'),
   socials: {
     github: 'https://github.com/Hemanth23534',
     linkedin: 'https://linkedin.com/in/addagada-hemanth-342061299',

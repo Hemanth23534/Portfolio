@@ -22,6 +22,7 @@ import { WaveformBars } from './WaveformBars';
 import { GitHubIcon } from './BrandIcons';
 import { TechBadge } from './TechBadge';
 import { ScrambleText } from './ScrambleText';
+import { assetUrl } from '../utils/assetUrl';
 
 const BADGE_ICONS = {
   lightbulb: Lightbulb,
@@ -517,7 +518,7 @@ export function ProjectPresenterModal({ project, onClose }) {
                       />
                     ) : (
                       <img
-                        src="/assets/avatar-3d.png"
+                        src={assetUrl('assets/avatar-3d.png')}
                         alt="Addagada Hemanth presenting project"
                         draggable={false}
                         className={`h-[96%] w-[96%] object-contain object-bottom drop-shadow-[0_12px_26px_rgba(0,0,0,0.65)] ${

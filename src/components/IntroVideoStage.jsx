@@ -13,9 +13,12 @@ import {
 } from 'lucide-react';
 import { hydrophoneAudio } from '../utils/hydrophoneAudio';
 import { voiceNarrator } from '../utils/voiceNarrator';
+import { assetUrl } from '../utils/assetUrl';
 
 const INTRO_SEEN_KEY = 'hemanth-dev-intro-seen';
-const INTRO_VIDEO_SRC = '/assets/videos/intro-avatar.mp4';
+const INTRO_VIDEO_SRC = assetUrl('assets/videos/intro-avatar.mp4');
+const AVATAR_PORTRAIT = assetUrl('assets/avatar-3d.png');
+const HEADSHOT_PORTRAIT = assetUrl('assets/headshot.png');
 const INTRO_DURATION_MS = 60000;
 let sessionStorageFallbackSeen = false;
 const SCENES = [
@@ -132,7 +135,7 @@ export function IntroVideoStage({ autoOpen = false }) {
   const [activeScene, setActiveScene] = useState(0);
   const [progress, setProgress] = useState(0);
   const [speechRate, setSpeechRate] = useState(0.85);
-  const [portrait, setPortrait] = useState('/assets/avatar-3d.png');
+  const [portrait, setPortrait] = useState(AVATAR_PORTRAIT);
   const [speechPulse, setSpeechPulse] = useState(false);
 
   const replayButtonRef = useRef(null);
@@ -805,9 +808,9 @@ export function IntroVideoStage({ autoOpen = false }) {
                         <button
                           type="button"
                           onClick={() => setPortrait((current) =>
-                            current === '/assets/avatar-3d.png'
-                              ? '/assets/headshot.png'
-                              : '/assets/avatar-3d.png'
+                            current === AVATAR_PORTRAIT
+                              ? HEADSHOT_PORTRAIT
+                              : AVATAR_PORTRAIT
                           )}
                           aria-label="Switch portrait image"
                           className="theme-modal-control inline-flex min-h-11 items-center gap-2 rounded-xl border px-3 text-xs font-medium transition-colors hover:border-[var(--accent-primary)] sm:px-4 sm:text-sm"

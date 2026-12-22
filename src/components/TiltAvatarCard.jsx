@@ -9,6 +9,7 @@ import {
 } from 'framer-motion';
 import { Cloud, Cpu, Mic, Smartphone, Square, Workflow } from 'lucide-react';
 import { useVoiceNarrator, voiceNarrator } from '../utils/voiceNarrator';
+import { assetUrl } from '../utils/assetUrl';
 import { WaveformBars } from './WaveformBars';
 
 const BADGE_META = [
@@ -50,7 +51,7 @@ const BADGE_META = [
   },
 ];
 
-export function TiltAvatarCard({ imageSrc = '/assets/avatar-3d.png', alt = 'Addagada Hemanth 3D Avatar' }) {
+export function TiltAvatarCard({ imageSrc = assetUrl('assets/avatar-3d.png'), alt = 'Addagada Hemanth 3D Avatar' }) {
   const containerRef = useRef(null);
   const prefersReduced = useReducedMotion();
   const [imgFailed, setImgFailed] = useState(false);

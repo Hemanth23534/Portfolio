@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react';
+import { assetUrl } from './assetUrl';
 
 /**
  * Exact embedded narration scripts and custom MP3 filenames.
@@ -9,35 +10,35 @@ export const NARRATION_ENTRIES = {
   intro: {
     id: 'intro',
     label: '20-Second Intro',
-    audioSrc: '/assets/audio/intro.mp3',
+    audioSrc: assetUrl('assets/audio/intro.mp3'),
     script:
       "Hi, I'm Addagada Hemanth, a Computer Science undergraduate and Software Engineer with five global certifications across SAP ABAP Cloud, SAP Joule Studio, AWS, and ServiceNow. Welcome to my 3D portfolio—feel free to explore my full-stack, mobile, and enterprise projects.",
   },
   trustvault: {
     id: 'trustvault',
     label: 'TrustVault',
-    audioSrc: '/assets/audio/trustvault.mp3',
+    audioSrc: assetUrl('assets/audio/trustvault.mp3'),
     script:
       'TrustVault is a multi-tenant secure document sharing platform I built using AI-assisted full-stack workflows, Node.js, and MySQL. It features personal and team workspaces, expiring share links, instant access revocation, tamper-evident audit logs, an admin portal, and automated Gmail notifications, all deployed live on Render.',
   },
   transpo: {
     id: 'transpo',
     label: 'Transpo',
-    audioSrc: '/assets/audio/transpo.mp3',
+    audioSrc: assetUrl('assets/audio/transpo.mp3'),
     script:
       'Transpo is an on-demand fleet and heavy machinery rental platform built with HTML5, CSS3, and JavaScript. Users can filter JCBs, cranes, tipper lorries, and commercial vehicles by capacity and rate, while custom date and shift pickers calculate real-time bill estimates, security deposits, and multi-day discounts.',
   },
   'servicenow-network': {
     id: 'servicenow-network',
     label: 'ServiceNow ITSM',
-    audioSrc: '/assets/audio/servicenow.mp3',
+    audioSrc: assetUrl('assets/audio/servicenow.mp3'),
     script:
       'The Automated Network Request Management System is an enterprise ITSM solution built on ServiceNow. Using Flow Designer, Service Catalog, Client Scripts, and granular Access Control Lists, it automates network routing, multi-stage supervisor approvals, conditional notifications, and SLA tracking.',
   },
   'oxford-vit': {
     id: 'oxford-vit',
     label: 'Oxford VIT',
-    audioSrc: '/assets/audio/oxfordvit.mp3',
+    audioSrc: assetUrl('assets/audio/oxfordvit.mp3'),
     script:
       'For Oxford VIT Junior College, I designed and built a responsive institutional website using mobile-first CSS Grid and Flexbox. It showcases MPC and BIPC academic streams, faculty profiles, campus announcement boards, and a validated admission inquiry form.',
   },

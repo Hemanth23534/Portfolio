@@ -1,3 +1,5 @@
+import { assetUrl } from '../utils/assetUrl';
+
 /**
  * Structured 4-topic narration scripts and bullet breakdowns for the
  * full-screen Interactive Project Presenter modal.
@@ -14,7 +16,7 @@ export const TOPIC_BADGES = [
 export const PRESENTER_DATA = {
   trustvault: {
     videoId: 'trustvault',
-    videoSrc: '/assets/videos/trustvault.mp4',
+    videoSrc: assetUrl('assets/videos/trustvault.mp4'),
     topics: [
       {
         id: 'overview',
@@ -65,7 +67,7 @@ export const PRESENTER_DATA = {
 
   transpo: {
     videoId: 'transpo',
-    videoSrc: '/assets/videos/transpo.mp4',
+    videoSrc: assetUrl('assets/videos/transpo.mp4'),
     topics: [
       {
         id: 'overview',
@@ -116,7 +118,7 @@ export const PRESENTER_DATA = {
 
   'servicenow-network': {
     videoId: 'servicenow',
-    videoSrc: '/assets/videos/servicenow.mp4',
+    videoSrc: assetUrl('assets/videos/servicenow.mp4'),
     topics: [
       {
         id: 'overview',
@@ -167,7 +169,7 @@ export const PRESENTER_DATA = {
 
   'oxford-vit': {
     videoId: 'oxfordvit',
-    videoSrc: '/assets/videos/oxfordvit.mp4',
+    videoSrc: assetUrl('assets/videos/oxfordvit.mp4'),
     topics: [
       {
         id: 'overview',

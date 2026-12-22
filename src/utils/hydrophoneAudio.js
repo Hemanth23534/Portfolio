@@ -210,7 +210,8 @@ export const hydrophoneAudio = {
       masterGain.gain.cancelScheduledValues(ctx.currentTime);
       masterGain.gain.setTargetAtTime(0.75, ctx.currentTime, 0.35);
       syncDuckLevel();
-      this.setZone(window.location.pathname);
+      const hashRoute = window.location.hash.replace(/^#/, '').split('#')[0] || '/';
+      this.setZone(hashRoute.startsWith('/') ? hashRoute : window.location.pathname);
       emit();
     } else {
       enabled = false;
